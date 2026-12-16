@@ -191,6 +191,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     startMusicFn = startMusic;
 
+    /* Start buffering after first paint so the page opens fast, but music is
+       ready by the time the visitor taps Enter (no start-up stutter). */
+    function prebuffer() {
+      if (!audio || !audio.paused) return;
+      try { audio.preload = 'auto'; audio.load(); } catch (e) {}
+    }
+    window.addEventListener('load', function () { setTimeout(prebuffer, 600); }, { once: true });
+
     /* Try on load — works in some browsers / returning visits */
     startMusic();
 
