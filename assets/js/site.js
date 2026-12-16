@@ -1,6 +1,20 @@
 /* Venom EPM · Christmas 2026 — shared interactions */
 document.addEventListener('DOMContentLoaded', function () {
 
+  /* Protect photos: block right-click, drag and long-press save on all images */
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target && (e.target.tagName === 'IMG' || e.target.closest('.team-photo, .lightbox'))) {
+      e.preventDefault();
+    }
+  });
+  document.addEventListener('dragstart', function (e) {
+    if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+  });
+  document.querySelectorAll('img').forEach(function (im) {
+    im.setAttribute('draggable', 'false');
+    im.setAttribute('oncontextmenu', 'return false');
+  });
+
   /* Nav compact on scroll + active link based on current page */
   var nav = document.querySelector('.site-nav');
   function updateNav() {

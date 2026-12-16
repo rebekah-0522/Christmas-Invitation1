@@ -390,6 +390,9 @@ body.gate-open { overflow: hidden; }
 .team-photo img {
   display: block; width: 100%; height: auto;
   filter: saturate(.92); transition: filter .4s ease;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;                 /* no long-press save on iOS */
+  pointer-events: none;                        /* no drag/tap-to-save on the image itself */
 }
 .team-photo:hover, .team-card.tapped .team-photo {
   transform: translateY(-4px);
@@ -467,6 +470,8 @@ body.gate-open { overflow: hidden; }
   max-width: 100%; max-height: 64vh; width: auto; height: auto;
   object-fit: contain; box-shadow: 0 22px 60px rgba(0,0,0,.5);
   transition: opacity .2s ease;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
 }
 .lightbox-cap {
   color: var(--paper-2); font-family: var(--serif); font-style: italic;
