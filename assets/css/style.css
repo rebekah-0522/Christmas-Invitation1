@@ -361,7 +361,7 @@ body.gate-open { overflow: hidden; }
   .team-card:hover { transform: translateY(-8px); box-shadow: 0 26px 50px rgba(52,50,44,.14); border-color: var(--line); }
 }
 .team-card.tapped { box-shadow: 0 20px 40px rgba(52,50,44,.14); background: #fffdf8; }
-.team-card:nth-child(5), .team-card.wide-card { grid-column: 1 / -1; }
+.team-card.wide-card { grid-column: 1 / -1; }
 .team-head { display: flex; align-items: center; gap: 14px; margin: 6px 4px 16px; }
 .team-badge {
   flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%;
@@ -371,32 +371,26 @@ body.gate-open { overflow: hidden; }
 }
 .team-name { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; color: var(--pine); line-height: 1.1; }
 .team-abbr { font-family: var(--type); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
-/* Editorial masonry — each photo rests in a warm paper frame, like Cover */
-.team-photos { columns: var(--cols, 2); column-gap: 14px; }
+/* Editorial masonry — a quiet cream mat, a single festive hairline. No heavy border. */
+.team-photos { columns: var(--cols, 2); column-gap: 16px; }
 .team-photo {
   display: block; break-inside: avoid; -webkit-column-break-inside: avoid;
-  margin: 0 0 16px; position: relative;
+  margin: 0 0 18px; position: relative;
   background: var(--paper-2);
-  padding: 13px 13px 0;                        /* mat board margin */
-  border: 6px solid var(--pine);               /* festive pine frame */
-  box-shadow:
-    inset 0 0 0 2px var(--paper-2),            /* cream liner */
-    inset 0 0 0 3px var(--berry),              /* berry pinstripe */
-    0 2px 4px rgba(52,50,44,.05), 0 8px 20px rgba(52,50,44,.08);
+  padding: 13px 13px 0;                        /* slim cream mat */
+  border: 1px solid var(--line);               /* fine, understated edge */
+  box-shadow: 0 2px 5px rgba(52,50,44,.05), 0 10px 22px rgba(52,50,44,.07);
   cursor: zoom-in;
   transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
 }
-/* Four little berry dots in the corners — pure CSS gradients, zero requests */
+/* One delicate festive thread along the top: berry · cream · pine. Pure CSS, zero requests. */
 .team-photo::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  background:
-    radial-gradient(circle at 9px 9px, var(--berry) 2.4px, transparent 2.9px),
-    radial-gradient(circle at calc(100% - 9px) 9px, var(--berry) 2.4px, transparent 2.9px),
-    radial-gradient(circle at 9px calc(100% - 9px), var(--berry) 2.4px, transparent 2.9px),
-    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), var(--berry) 2.4px, transparent 2.9px);
+  content: ''; position: absolute; left: 13px; right: 13px; top: 6px; height: 2px;
+  background: linear-gradient(90deg, var(--berry) 0 30%, var(--tan) 30% 70%, var(--pine) 70% 100%);
+  opacity: .75; pointer-events: none; z-index: 1;
 }
 .team-photo::after {
-  content: '⌕'; position: absolute; right: 16px; top: 16px;
+  content: '⌕'; position: absolute; right: 18px; top: 18px;
   width: 27px; height: 27px; border-radius: 50%;
   display: grid; place-items: center; font-size: 15px; line-height: 1;
   color: var(--pine); background: rgba(251,248,241,.95);
@@ -405,7 +399,7 @@ body.gate-open { overflow: hidden; }
 }
 .team-photo img {
   display: block; width: 100%; height: auto;
-  filter: saturate(.92); transition: filter .4s ease;
+  filter: saturate(.94); transition: filter .4s ease;
   -webkit-user-select: none; user-select: none;
   -webkit-touch-callout: none;                 /* no long-press save on iOS */
   pointer-events: none;                        /* no drag/tap-to-save on the image itself */
@@ -413,17 +407,13 @@ body.gate-open { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) {
   .team-photo:hover {
     transform: translateY(-4px);
-    box-shadow:
-      inset 0 0 0 2px var(--paper-2), inset 0 0 0 3px var(--berry),
-      0 5px 10px rgba(52,50,44,.08), 0 22px 42px rgba(52,50,44,.16);
-    border-color: #26382d; z-index: 2;
+    box-shadow: 0 5px 12px rgba(52,50,44,.08), 0 20px 40px rgba(52,50,44,.14);
+    border-color: var(--berry-soft); z-index: 2;
   }
 }
 .team-card.tapped .team-photo {
-  box-shadow:
-    inset 0 0 0 2px var(--paper-2), inset 0 0 0 3px var(--berry),
-    0 5px 10px rgba(52,50,44,.08), 0 22px 42px rgba(52,50,44,.16);
-  border-color: #26382d;
+  box-shadow: 0 5px 12px rgba(52,50,44,.08), 0 20px 40px rgba(52,50,44,.14);
+  border-color: var(--berry-soft);
 }
 .team-photo:hover::after, .team-card.tapped .team-photo::after { opacity: 1; transform: scale(1); }
 .team-photo:hover img, .team-card.tapped .team-photo img { filter: saturate(1.02); }
