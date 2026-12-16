@@ -191,16 +191,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     startMusicFn = startMusic;
 
-    /* Start buffering after first paint so the page opens fast, but music is
-       ready by the time the visitor taps Enter (no start-up stutter). */
-    function prebuffer() {
-      if (!audio || !audio.paused) return;
-      try { audio.preload = 'auto'; audio.load(); } catch (e) {}
-    }
-    window.addEventListener('load', function () { setTimeout(prebuffer, 600); }, { once: true });
-
-    /* Try on load — works in some browsers / returning visits */
-    startMusic();
+    /* Music is intentionally NOT preloaded: on mobile a 3.8MB background
+       download competes with the page and makes it feel slow. It loads only
+       when the visitor taps Enter (a real gesture, after first paint). */
+    audio.preload = 'none';
 
     /* If blocked, the first gesture anywhere starts it (skip the two buttons) */
     function onFirstGesture(e) {
