@@ -220,6 +220,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     audio.addEventListener('playing', markOn);
     audio.addEventListener('pause', markOff);
+    /* Keep the loop rock-solid on mobile browsers where the loop attribute
+       can be ignored: on natural end, rewind and resume (unless muted). */
+    audio.loop = true;
+    audio.addEventListener('ended', function () {
+      if (userMuted) return;
+      audio.currentTime = 0;
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    });
     audio.addEventListener('error', function () {
       musicBtn.title = 'Music file: assets/audio/background.mp3';
     });
