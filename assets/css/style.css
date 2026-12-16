@@ -355,8 +355,12 @@ body.gate-open { overflow: hidden; }
   transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
   cursor: default;
 }
-.team-card:hover { transform: translateY(-8px); box-shadow: 0 26px 50px rgba(52,50,44,.14); border-color: var(--line); }
-.team-card.tapped { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(52,50,44,.14); background: #fffdf8; }
+/* Lift only on real pointer devices; on touch, hover is sticky while scrolling
+   and would make cards/cphotos jitter. Touch gets a subtle glow instead. */
+@media (hover: hover) and (pointer: fine) {
+  .team-card:hover { transform: translateY(-8px); box-shadow: 0 26px 50px rgba(52,50,44,.14); border-color: var(--line); }
+}
+.team-card.tapped { box-shadow: 0 20px 40px rgba(52,50,44,.14); background: #fffdf8; }
 .team-card:nth-child(5), .team-card.wide-card { grid-column: 1 / -1; }
 .team-head { display: flex; align-items: center; gap: 14px; margin: 6px 4px 16px; }
 .team-badge {
@@ -373,11 +377,23 @@ body.gate-open { overflow: hidden; }
   display: block; break-inside: avoid; -webkit-column-break-inside: avoid;
   margin: 0 0 16px; position: relative;
   background: var(--paper-2);
-  padding: 10px 10px 0;                        /* mat board margin */
-  border: 1px solid rgba(185,162,129,.4);      /* fine linen edge */
-  box-shadow: 0 2px 4px rgba(52,50,44,.05), 0 8px 20px rgba(52,50,44,.08);
+  padding: 13px 13px 0;                        /* mat board margin */
+  border: 6px solid var(--pine);               /* festive pine frame */
+  box-shadow:
+    inset 0 0 0 2px var(--paper-2),            /* cream liner */
+    inset 0 0 0 3px var(--berry),              /* berry pinstripe */
+    0 2px 4px rgba(52,50,44,.05), 0 8px 20px rgba(52,50,44,.08);
   cursor: zoom-in;
   transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
+}
+/* Four little berry dots in the corners — pure CSS gradients, zero requests */
+.team-photo::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(circle at 9px 9px, var(--berry) 2.4px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) 9px, var(--berry) 2.4px, transparent 2.9px),
+    radial-gradient(circle at 9px calc(100% - 9px), var(--berry) 2.4px, transparent 2.9px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), var(--berry) 2.4px, transparent 2.9px);
 }
 .team-photo::after {
   content: '⌕'; position: absolute; right: 16px; top: 16px;
@@ -394,10 +410,20 @@ body.gate-open { overflow: hidden; }
   -webkit-touch-callout: none;                 /* no long-press save on iOS */
   pointer-events: none;                        /* no drag/tap-to-save on the image itself */
 }
-.team-photo:hover, .team-card.tapped .team-photo {
-  transform: translateY(-4px);
-  box-shadow: 0 5px 10px rgba(52,50,44,.08), 0 22px 42px rgba(52,50,44,.16);
-  border-color: var(--tan); z-index: 2;
+@media (hover: hover) and (pointer: fine) {
+  .team-photo:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 0 0 2px var(--paper-2), inset 0 0 0 3px var(--berry),
+      0 5px 10px rgba(52,50,44,.08), 0 22px 42px rgba(52,50,44,.16);
+    border-color: #26382d; z-index: 2;
+  }
+}
+.team-card.tapped .team-photo {
+  box-shadow:
+    inset 0 0 0 2px var(--paper-2), inset 0 0 0 3px var(--berry),
+    0 5px 10px rgba(52,50,44,.08), 0 22px 42px rgba(52,50,44,.16);
+  border-color: #26382d;
 }
 .team-photo:hover::after, .team-card.tapped .team-photo::after { opacity: 1; transform: scale(1); }
 .team-photo:hover img, .team-card.tapped .team-photo img { filter: saturate(1.02); }
@@ -407,7 +433,7 @@ body.gate-open { overflow: hidden; }
   color: var(--muted); padding: 10px 3px 9px; margin-top: 8px;
   border-top: 1px solid var(--line-soft);        /* caption plate */
 }
-.team-photo.no-caption { padding-bottom: 10px; }  /* even mat when no label */
+.team-photo.no-caption { padding-bottom: 13px; }  /* even mat when no label */
 .team-tagline { font-family: var(--hand); font-size: 25px; color: var(--berry); line-height: 1.2; margin: 16px 6px 8px; transform: rotate(-.6deg); }
 .team-tagline::before { content: '“'; }
 .team-tagline::after { content: '”'; }

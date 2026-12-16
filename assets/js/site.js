@@ -259,12 +259,20 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* Small tap highlight on touch devices */
+  /* Touch: highlight only on a real tap, never while scrolling. Adding the
+     class on touchstart made photos jitter as the finger swept the screen. */
   if ('ontouchstart' in window) {
     document.querySelectorAll('.team-card').forEach(function (card) {
-      card.addEventListener('touchstart', function () {
-        card.classList.add('tapped');
-        setTimeout(function () { card.classList.remove('tapped'); }, 420);
+      var sx = 0, sy = 0;
+      card.addEventListener('touchstart', function (e) {
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, { passive: true });
+      card.addEventListener('touchend', function (e) {
+        var t = e.changedTouches[0];
+        if (Math.abs(t.clientX - sx) < 8 && Math.abs(t.clientY - sy) < 8) {
+          card.classList.add('tapped');
+          setTimeout(function () { card.classList.remove('tapped'); }, 420);
+        }
       }, { passive: true });
     });
   }
