@@ -150,11 +150,11 @@ document.addEventListener('DOMContentLoaded', function () {
   /* Countdown to the party */
   var box = document.querySelector('[data-countdown]');
   if (box) {
-    var target = new Date('2026-12-25T15:00:00+08:00').getTime();
+    var target = new Date('2026-12-25T15:30:00+08:00').getTime();
     function render() {
       var diff = target - Date.now();
       if (diff <= 0) {
-        box.innerHTML = '<div class="count-cell"><span class="count-num">✦</span><span class="count-label">See you at C02-4F Magic</span></div>';
+        box.innerHTML = '<div class="count-cell"><span class="count-num">✦</span><span class="count-label">See you at C02-4F Magic & Cavaliers</span></div>';
         return;
       }
       var d = Math.floor(diff / 86400000);
