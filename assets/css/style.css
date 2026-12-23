@@ -19,7 +19,7 @@
   --script: 'Great Vibes', 'Segoe Script', cursive;
   --hand:   'Caveat', 'Segoe Script', cursive;
   --type:   'Special Elite', 'Courier New', monospace;
-  --sans:   'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --sans:   'DM Sans', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
 }
 
 * { box-sizing: border-box; }
